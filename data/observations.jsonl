@@ -1,0 +1,24 @@
+{"observed": 0, "source": "pine", "kind": "account", "record_id": "buyer-a", "relates_to": [], "payload": {"merchant_sub": "77", "principal": "buyer-pine-77", "registered_channel": "care-31"}}
+{"observed": 0, "source": "fir", "kind": "account", "record_id": "buyer-else", "relates_to": [], "payload": {"merchant_sub": "77", "principal": "buyer-fir-77", "registered_channel": "care-42"}}
+{"observed": 1, "source": "contact", "kind": "account-link", "record_id": "link-a", "relates_to": ["buyer-a"], "payload": {"person": "fan-77", "channel": "care-31", "generation": 1}}
+{"observed": 2, "source": "pine", "kind": "purchase", "record_id": "bundle-a", "relates_to": ["buyer-a"], "payload": {"order": "snow-night", "bundle": "then-and-final", "joint_use": ["p-main", "f-main"], "independent": ["p-guest"]}}
+{"observed": 2, "source": "pine", "kind": "entitlement", "record_id": "p-main", "relates_to": ["bundle-a"], "payload": {"holder": "buyer-pine-77", "kind": "visit"}}
+{"observed": 2, "source": "pine", "kind": "entitlement", "record_id": "p-guest", "relates_to": ["bundle-a"], "payload": {"holder": "buyer-pine-77", "kind": "companion"}}
+{"observed": 2, "source": "fir", "kind": "entitlement", "record_id": "f-main", "relates_to": ["bundle-a"], "payload": {"holder": "buyer-pine-77", "kind": "final-session", "confirmed_source": "fir"}}
+{"observed": 3, "source": "voice", "kind": "operator", "record_id": "agent-01", "relates_to": [], "payload": {"account": "agent-a", "group": "phone-service", "from": 0, "until": 130}}
+{"observed": 3, "source": "voice", "kind": "operator", "record_id": "agent-04", "relates_to": [], "payload": {"account": "agent-b", "group": "assist-client", "from": 0, "until": 130}}
+{"observed": 8, "source": "voice", "kind": "call", "record_id": "support-61", "relates_to": ["agent-01", "bundle-a"], "payload": {"call_ref": "v-61", "public_phone": true, "agent": "agent-a"}}
+{"observed": 11, "source": "voice", "kind": "delegate-contact", "record_id": "access-61", "relates_to": ["support-61"], "payload": {"caller": "assist-2", "allowed_action": "discuss", "authorizing_person": "fan-77"}}
+{"observed": 13, "source": "contact", "kind": "intent", "record_id": "intent-web", "relates_to": ["support-61", "buyer-a"], "payload": {"person": "fan-77", "choice": "restore-device", "new_device": "handset-2", "channel": "care-31", "generation": 1}}
+{"observed": 14, "source": "pine", "kind": "receipt", "record_id": "guest-inflight", "relates_to": ["p-guest"], "payload": {"enrollment_ref": "r-p-71", "state": "unknown"}}
+{"observed": 15, "source": "voice", "kind": "handoff", "record_id": "agent-next", "relates_to": ["support-61", "agent-01", "agent-04"], "payload": {"authorized": true, "at": 15, "next_agent": "agent-b"}}
+{"observed": 18, "source": "contact", "kind": "channel-change", "record_id": "contact-swap", "relates_to": ["link-a"], "payload": {"person": "fan-77", "old_channel": "care-31", "new_channel": "care-33", "generation": 2, "at": 18}}
+{"observed": 20, "source": "contact", "kind": "confirmation", "record_id": "confirm-stale", "relates_to": ["intent-web", "contact-swap"], "payload": {"channel": "care-31", "generation": 1, "confirmed_at": 20}}
+{"observed": 21, "source": "contact", "kind": "possession", "record_id": "new-handset", "relates_to": ["intent-web"], "payload": {"device": "handset-2", "owner": "fan-77", "verified_at": 21}}
+{"observed": 24, "source": "contact", "kind": "intent", "record_id": "intent-renew", "relates_to": ["support-61", "contact-swap", "new-handset"], "payload": {"person": "fan-77", "choice": "restore-device", "new_device": "handset-2", "channel": "care-33", "generation": 2}}
+{"observed": 25, "source": "contact", "kind": "confirmation", "record_id": "confirm-current", "relates_to": ["intent-renew"], "payload": {"channel": "care-33", "generation": 2, "confirmed_at": 25}}
+{"observed": 26, "source": "fir", "kind": "receipt", "record_id": "fir-pending", "relates_to": ["f-main"], "payload": {"enrollment_ref": "r-f-62", "state": "unknown"}}
+{"observed": 28, "source": "pine", "kind": "receipt", "record_id": "guest-received", "relates_to": ["guest-inflight"], "payload": {"enrollment_ref": "r-p-71", "state": "received", "received_at": 13, "actual_holder": "guest-c"}}
+{"observed": 30, "source": "fir", "kind": "receipt", "record_id": "fir-answer", "relates_to": ["fir-pending"], "payload": {"enrollment_ref": "r-f-62", "state": "not-received"}}
+{"observed": 31, "source": "voice", "kind": "call", "record_id": "support-66", "relates_to": ["agent-01", "bundle-a"], "payload": {"call_ref": "v-66", "agent": "agent-a", "public_phone": false}}
+{"observed": 32, "source": "contact", "kind": "intent", "record_id": "overlap-web", "relates_to": ["support-66", "p-main", "new-handset"], "payload": {"person": "fan-77", "choice": "restore-device", "new_device": "handset-2", "channel": "care-33", "generation": 2}}
